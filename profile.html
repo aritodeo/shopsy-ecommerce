@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSy - My Profile</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f1f3f6; }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar h1 { color: white; font-size: 22px; font-style: italic; cursor: pointer; }
+        .nav-links { margin-left: auto; display: flex; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
+        .cart-btn { background: #ff9f00; padding: 8px 15px; border-radius: 3px; }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Left Panel */
+        .left-panel {
+            width: 280px;
+        }
+        .profile-card {
+            background: white;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 15px;
+            color: white;
+        }
+        .profile-card h2 { font-size: 18px; color: #333; margin-bottom: 5px; }
+        .profile-card p { color: #878787; font-size: 14px; }
+        .edit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+        }
+        .menu-item:hover { background: #f5f5f5; }
+        .menu-item .icon { font-size: 20px; }
+        .menu-item.active { color: #667eea; font-weight: bold; }
+
+        /* Right Panel */
+        .right-panel { flex: 1; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-card p { color: #878787; font-size: 14px; }
+
+        .section-card {
+            background: white;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .section-card h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .order-info h4 { font-size: 15px; color: #333; margin-bottom: 5px; }
+        .order-info p { font-size: 13px; color: #878787; }
+        .order-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .delivered { background: #d4edda; color: #155724; }
+        .processing { background: #fff3cd; color: #856404; }
+        .shipped { background: #cce5ff; color: #004085; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .info-item label {
+            display: block;
+            font-size: 12px;
+            color: #878787;
+            margin-bottom: 5px;
+        }
+        .info-item input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        .save-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: #172337;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1 onclick="window.location.href='index.html'">ShopSy</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cart.html" class="cart-btn">🛒 Cart</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="profile-card">
+                <div class="avatar">👤</div>
+                <h2 id="profileName">User Name</h2>
+                <p id="profileEmail">user@email.com</p>
+                <button class="edit-btn">Edit Profile</button>
+            </div>
+
+            <div class="menu-card">
+                <a class="menu-item active" href="#orders">
+                    <span class="icon">📦</span> My Orders
+                </a>
+                <a class="menu-item" href="#info">
+                    <span class="icon">👤</span> Personal Info
+                </a>
+                <a class="menu-item" href="#address">
+                    <span class="icon">📍</span> My Address
+                </a>
+                <a class="menu-item" href="cart.html">
+                    <span class="icon">🛒</span> My Cart
+                </a>
+                <a class="menu-item" href="#" onclick="logout()">
+                    <span class="icon">🚪</span> Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">12</div>
+                    <p>Total Orders</p>
+                </div>
+                <div class="stat-card">
+                    <div class="number">3</div>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card">
+                    <div class="number">9</div>
+                    <p>Delivered</p>
+                </div>
+            </div>
+
+            <!-- Orders -->
+            <div class="section-card" id="orders">
+                <h3>📦 My Orders</h3>
+                <div id="ordersList">
+                    <div class="order-item">
+                        <div class="order-info">
+                            <h4>iPhone 15</h4>
+                            <p>Order #12345 • 10 May 2026</p>
+                        </div>
+                        <span class="order-status delivered">Delivered</span>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-info">
+                            <h4>Nike Shoes</h4>
+                            <p>Order #12346 • 11 May 2026</p>
+                        </div>
+                        <span class="order-status shipped">Shipped</span>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-info">
+                            <h4>Harry Potter Set</h4>
+                            <p>Order #12347 • 12 May 2026</p>
+                        </div>
+                        <span class="order-status processing">Processing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Info -->
+            <div class="section-card" id="info">
+                <h3>👤 Personal Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>First Name</label>
+                        <input type="text" id="firstName" placeholder="First Name">
+                    </div>
+                    <div class="info-item">
+                        <label>Last Name</label>
+                        <input type="text" id="lastName" placeholder="Last Name">
+                    </div>
+                    <div class="info-item">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="Email">
+                    </div>
+                    <div class="info-item">
+                        <label>Phone</label>
+                        <input type="text" id="phone" placeholder="Phone Number">
+                    </div>
+                </div>
+                <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+            </div>
+
+            <!-- Address -->
+            <div class="section-card" id="address">
+                <h3>📍 My Address</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Street Address</label>
+                        <input type="text" id="street" placeholder="Street Address">
+                    </div>
+                    <div class="info-item">
+                        <label>City</label>
+                        <input type="text" id="city" placeholder="City">
+                    </div>
+                    <div class="info-item">
+                        <label>State</label>
+                        <input type="text" id="state" placeholder="State">
+                    </div>
+                    <div class="info-item">
+                        <label>PIN Code</label>
+                        <input type="text" id="pin" placeholder="PIN Code">
+                    </div>
+                </div>
+                <button class="save-btn" onclick="saveAddress()">Save Address</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 ShopSy. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function loadProfile() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if(user.name) {
+                document.getElementById('profileName').textContent = user.name;
+                document.getElementById('profileEmail').textContent = user.email || '';
+                document.getElementById('firstName').value = user.name.split(' ')[0] || '';
+                document.getElementById('lastName').value = user.name.split(' ')[1] || '';
+                document.getElementById('email').value = user.email || '';
+            }
+        }
+
+        function saveProfile() {
+            alert('✅ Profile saved successfully!');
+        }
+
+        function saveAddress() {
+            alert('✅ Address saved successfully!');
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        loadProfile();
+    </script>
+
+</body>
+</html>

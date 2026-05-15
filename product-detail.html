@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSy - Product Detail</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f1f3f6; }
+        .navbar {
+            background: #2874f0;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar h1 { color: white; font-size: 22px; font-style: italic; cursor: pointer; }
+        .search-box { flex: 1; display: flex; }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+        }
+        .search-box button {
+            background: #ff9f00;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; font-size: 14px; font-weight: bold; }
+        .cart-btn { background: #ff9f00; color: white !important; padding: 8px 15px; border-radius: 3px; }
+
+        
+            .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+            }
+
+        .breadcrumb {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #878787;
+        }
+        .breadcrumb a { color: #2874f0; text-decoration: none; }
+
+        .product-detail {
+            background: white;
+            border-radius: 5px;
+            padding: 30px;
+            display: flex;
+            gap: 40px;
+            margin-bottom: 15px;
+        }
+
+        .product-images {
+            width: 400px;
+            text-align: center;
+        }
+        .main-image {
+            width: 100%;
+            height: 350px;
+            object-fit: contain;
+            border: 1px solid #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .product-info { flex: 1; }
+        .product-info h1 { font-size: 24px; color: #333; margin-bottom: 10px; }
+        .rating-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .rating-badge {
+            background: #388e3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .rating-count { color: #878787; font-size: 14px; }
+
+        .price-section { margin-bottom: 20px; }
+        .current-price {
+            font-size: 32px;
+            color: #333;
+            font-weight: bold;
+        }
+        .original-price {
+            color: #878787;
+            text-decoration: line-through;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+        .discount-badge {
+            color: #388e3c;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+
+        .offers {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .offers h3 { font-size: 16px; margin-bottom: 10px; }
+        .offer-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .offer-icon { color: #388e3c; }
+
+        .quantity-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .quantity-section h3 { font-size: 16px; }
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .qty-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 35px;
+            height: 35px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .qty-value { font-size: 18px; font-weight: bold; }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .add-cart-btn {
+            flex: 1;
+            background: #ff9f00;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .buy-btn {
+            flex: 1;
+            background: #fb641b;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .product-description {
+            background: white;
+            border-radius: 5px;
+            padding: 30px;
+            margin-bottom: 15px;
+        }
+        .product-description h2 { font-size: 20px; margin-bottom: 15px; color: #333; }
+        .product-description p { color: #666; line-height: 1.8; }
+
+        .reviews-section {
+            background: white;
+            border-radius: 5px;
+            padding: 30px;
+        }
+        .reviews-section h2 { font-size: 20px; margin-bottom: 20px; color: #333; }
+        .review-card {
+            border-bottom: 1px solid #f0f0f0;
+            padding: 15px 0;
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .reviewer-name { font-weight: bold; }
+        .review-rating { color: #ff9f00; }
+        .review-text { color: #666; font-size: 14px; }
+
+        footer {
+            background: #172337;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1 onclick="window.location.href='index.html'">ShopSy</h1>
+        <div class="search-box">
+            <input type="text" placeholder="Search for products...">
+            <button>🔍</button>
+        </div>
+        <div class="nav-links">
+            <a href="login.html">Login</a>
+            <a href="cart.html" class="cart-btn">🛒 Cart (<span id="cartCount">0</span>)</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> →
+            <a href="products.html">Products</a> →
+            <span id="productName">Product</span>
+        </div>
+
+        <div class="product-detail">
+            <div class="product-images">
+                <img id="mainImage" class="main-image"
+                     src="https://via.placeholder.com/400"
+                     alt="Product Image">
+            </div>
+
+            <div class="product-info">
+                <h1 id="productTitle">Loading...</h1>
+
+                <div class="rating-section">
+                    <span class="rating-badge">4.3 ★</span>
+                    <span class="rating-count">1,234 ratings</span>
+                </div>
+
+                <div class="price-section">
+                    <span class="current-price" id="productPrice">₹0</span>
+                    <span class="original-price" id="originalPrice">₹0</span>
+                    <span class="discount-badge" id="discountBadge">0% off</span>
+                </div>
+
+                <div class="offers">
+                    <h3>💰 Available Offers</h3>
+                    <div class="offer-item">
+                        <span class="offer-icon">✅</span>
+                        <span>Bank Offer: 10% off on SBI Credit Cards</span>
+                    </div>
+                    <div class="offer-item">
+                        <span class="offer-icon">✅</span>
+                        <span>Special Price: Extra 5% off (price inclusive)</span>
+                    </div>
+                    <div class="offer-item">
+                        <span class="offer-icon">✅</span>
+                        <span>No Cost EMI available on select cards</span>
+                    </div>
+                </div>
+
+                <div class="quantity-section">
+                    <h3>Quantity:</h3>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+                        <span class="qty-value" id="qty">1</span>
+                        <button class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="add-cart-btn" onclick="addToCart()">
+                        🛒 ADD TO CART
+                    </button>
+                    <button class="buy-btn" onclick="buyNow()">
+                        ⚡ BUY NOW
+                    </button>
+                </div>
+
+                <div style="font-size:14px;color:#666">
+                    <p>✅ Free Delivery on orders above ₹499</p>
+                    <p>🔄 7 Days Replacement Policy</p>
+                    <p>🏆 Top Brand</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-description">
+            <h2>Product Description</h2>
+            <p id="productDescription">Loading description...</p>
+        </div>
+
+        <div class="reviews-section">
+            <h2>⭐ Customer Reviews</h2>
+            <div id="reviewsList">
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Rahul S.</span>
+                        <span class="review-rating">★★★★★</span>
+                    </div>
+                    <p class="review-text">Excellent product! Very happy with the quality and fast delivery.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Priya M.</span>
+                        <span class="review-rating">★★★★☆</span>
+                    </div>
+                    <p class="review-text">Good product, value for money. Recommended!</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Amit K.</span>
+                        <span class="review-rating">★★★★★</span>
+                    </div>
+                    <p class="review-text">Amazing quality! Will buy again.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 ShopSy. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let currentProduct = null;
+        let quantity = 1;
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function loadProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            if(!productId) {
+                window.location.href = 'products.html';
+                return;
+            }
+
+            fetch(`http://localhost:8080/api/products/${productId}`)
+                .then(res => res.json())
+                .then(product => {
+                    currentProduct = product;
+                    const discount = Math.floor(Math.random() * 30) + 10;
+                    const originalPrice = Math.floor(product.price * (100/(100-discount)));
+
+                    document.getElementById('productName').textContent = product.name;
+                    document.getElementById('productTitle').textContent = product.name;
+                    document.getElementById('productPrice').textContent = '₹' + product.price;
+                    document.getElementById('originalPrice').textContent = '₹' + originalPrice;
+                    document.getElementById('discountBadge').textContent = discount + '% off';
+                    document.getElementById('productDescription').textContent = product.description;
+                    document.getElementById('mainImage').src = product.image || 'https://via.placeholder.com/400';
+                    document.title = 'ShopSy - ' + product.name;
+                });
+        }
+
+        function changeQty(change) {
+            quantity = Math.max(1, quantity + change);
+            document.getElementById('qty').textContent = quantity;
+        }
+
+        function addToCart() {
+            if(!currentProduct) return;
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.push({
+                id: currentProduct.id,
+                name: currentProduct.name,
+                price: currentProduct.price,
+                image: currentProduct.image,
+                quantity: quantity
+            });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`✅ ${currentProduct.name} added to cart!`);
+        }
+
+        function buyNow() {
+            addToCart();
+            window.location.href = 'cart.html';
+        }
+
+        updateCartCount();
+        loadProduct();
+    </script>
+
+</body>
+</html>

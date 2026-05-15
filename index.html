@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSy - India's Best Online Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f1f3f6; }
+            .navbar {
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar h1 { color: white; font-size: 22px; font-style: italic; }
+        .search-box { flex: 1; display: flex; }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+        }
+        .search-box button {
+            background: #ff9f00;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .cart-btn {
+            background: #ff9f00;
+            color: white !important;
+            padding: 8px 15px;
+            border-radius: 3px;
+        }
+        .categories {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .category {
+            text-align: center;
+            cursor: pointer;
+            min-width: 80px;
+            text-decoration: none;
+            color: #333;
+        }
+        .category:hover { color: #2874f0; }
+        .category .icon { font-size: 30px; margin-bottom: 5px; }
+        .category p { font-size: 12px; font-weight: bold; }
+        .banner {
+            background: linear-gradient(135deg, #2874f0, #0050c8);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 10px;
+            border-radius: 5px;
+        }
+        .banner h2 { font-size: 40px; margin-bottom: 15px; }
+        .banner p { font-size: 18px; margin-bottom: 25px; }
+        .banner button {
+            background: #ff9f00;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 18px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .section {
+            background: white;
+            margin: 10px;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .section-header h2 { font-size: 22px; color: #333; }
+        .section-header a { color: #2874f0; text-decoration: none; font-size: 14px; }
+        .product-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #667eea #f1f3f6;
+}
+.product-grid::-webkit-scrollbar {
+    height: 5px;
+}
+.product-grid::-webkit-scrollbar-track {
+    background: #f1f3f6;
+}
+.product-grid::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 5px;
+}
+.product-card {
+    min-width: 200px;
+    max-width: 200px;
+    border: 1px solid #f0f0f0;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+    flex-shrink: 0;
+}
+.product-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+.product-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+.product-card h3 {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+        .product-card {
+            border: 1px solid #f0f0f0;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: box-shadow 0.3s;
+        }
+        .product-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+        .product-card h3 { font-size: 14px; color: #333; margin-bottom: 5px; }
+        .product-card .price { color: #388e3c; font-size: 18px; font-weight: bold; }
+        .product-card .original-price { color: #999; text-decoration: line-through; font-size: 13px; }
+        .product-card .discount { color: #ff6161; font-size: 13px; }
+        .product-card button {
+            background: #ff9f00;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        footer {
+            background: #172337;
+            color: #fff;
+            padding: 40px 20px;
+            margin-top: 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col h3 { color: #878787; font-size: 12px; margin-bottom: 15px; }
+        .footer-col a { display: block; color: white; text-decoration: none; font-size: 14px; margin-bottom: 8px; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #878787;
+            font-size: 13px;
+        }
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .navbar { animation: slideIn 0.5s ease; }
+        .banner { animation: fadeIn 0.8s ease; }
+        .banner button { animation: pulse 2s infinite; }
+        .category { transition: transform 0.3s; }
+        .category:hover { transform: translateY(-5px); }
+        .product-card { transition: transform 0.3s, box-shadow 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .category-item {
+    position: relative;
+}
+.sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    padding: 10px;
+    min-width: 180px;
+    z-index: 999;
+}
+.sub-menu a {
+    display: block;
+    padding: 8px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 3px;
+}
+.sub-menu a:hover {
+    background: #f1f3f6;
+    color: #667eea;
+}
+.category-item:hover .sub-menu {
+    display: block;
+}
+    </style>
+    </style>
+
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>ShopSy</h1>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for products, brands and more">
+            <button onclick="searchProducts()">🔍</button>
+        </div>
+        <div class="nav-links">
+            <a href="profile.html">👤 Profile</a>
+            <a href="login.html">Login</a>
+            <a href="cart.html" class="cart-btn">🛒 Cart (<span id="cartCount">0</span>)</a>
+            <a href="admin.html">Admin</a>
+            <a href="ai-recommendations.html">🤖 AI Assistant</a>
+        </div>
+    </nav>
+
+    <div class="categories">
+    <div class="category-item">
+        <a class="category" href="products.html?category=Electronics">
+            <div class="icon">📱</div>
+            <p>Electronics</p>
+        </a>
+        <div class="sub-menu">
+            <a href="products.html?category=Electronics&sub=Smartphones">📱 Smartphones</a>
+            <a href="products.html?category=Electronics&sub=Laptops">💻 Laptops</a>
+            <a href="products.html?category=Electronics&sub=TVs">📺 TVs</a>
+            <a href="products.html?category=Electronics&sub=Cameras">📷 Cameras</a>
+            <a href="products.html?category=Electronics&sub=Headphones">🎧 Headphones</a>
+        </div>
+    </div>
+    <div class="category-item">
+        <a class="category" href="products.html?category=Fashion">
+            <div class="icon">👗</div>
+            <p>Fashion</p>
+        </a>
+        <div class="sub-menu">
+            <a href="products.html?category=Fashion&sub=Sarees">👗 Sarees</a>
+            <a href="products.html?category=Fashion&sub=Jeans">👖 Jeans</a>
+            <a href="products.html?category=Fashion&sub=T-Shirts">👕 T-Shirts</a>
+            <a href="products.html?category=Fashion&sub=Shoes">👟 Shoes</a>
+            <a href="products.html?category=Fashion&sub=Watches">⌚ Watches</a>
+        </div>
+    </div>
+    <div class="category-item">
+        <a class="category" href="products.html?category=Books">
+            <div class="icon">📚</div>
+            <p>Books</p>
+        </a>
+        <div class="sub-menu">
+            <a href="products.html?category=Books&sub=Fiction">📖 Fiction</a>
+            <a href="products.html?category=Books&sub=Non-Fiction">📗 Non-Fiction</a>
+            <a href="products.html?category=Books&sub=Education">📘 Education</a>
+            <a href="products.html?category=Books&sub=Self-Help">📙 Self-Help</a>
+        </div>
+    </div>
+    <div class="category-item">
+        <a class="category" href="products.html?category=Kitchen">
+            <div class="icon">🍳</div>
+            <p>Kitchen</p>
+        </a>
+        <div class="sub-menu">
+            <a href="products.html?category=Kitchen&sub=Mixer">🥤 Mixer</a>
+            <a href="products.html?category=Kitchen&sub=Cookware">🍳 Cookware</a>
+            <a href="products.html?category=Kitchen&sub=Coffee Maker">☕ Coffee Maker</a>
+            <a href="products.html?category=Kitchen&sub=Air Fryer">🍟 Air Fryer</a>
+        </div>
+    </div>
+    <div class="category-item">
+        <a class="category" href="products.html?category=Sports">
+            <div class="icon">🏋️</div>
+            <p>Sports</p>
+        </a>
+        <div class="sub-menu">
+            <a href="products.html?category=Sports&sub=Cricket">🏏 Cricket</a>
+            <a href="products.html?category=Sports&sub=Football">⚽ Football</a>
+            <a href="products.html?category=Sports&sub=Gym">🏋️ Gym</a>
+            <a href="products.html?category=Sports&sub=Yoga">🧘 Yoga</a>
+        </div>
+    </div>
+    <div class="category-item">
+        <a class="category" href="products.html?category=Beauty">
+            <div class="icon">💄</div>
+            <p>Beauty</p>
+        </a>
+        <div class="sub-menu">
+            <a href="products.html?category=Beauty&sub=Skincare">✨ Skincare</a>
+            <a href="products.html?category=Beauty&sub=Haircare">💆 Haircare</a>
+            <a href="products.html?category=Beauty&sub=Makeup">💄 Makeup</a>
+            <a href="products.html?category=Beauty&sub=Perfumes">🌹 Perfumes</a>
+        </div>
+    </div>
+    <div class="category-item">
+        <a class="category" href="products.html?category=Toys">
+            <div class="icon">🧸</div>
+            <p>Toys</p>
+        </a>
+        <div class="sub-menu">
+            <a href="products.html?category=Toys&sub=Board Games">🎲 Board Games</a>
+            <a href="products.html?category=Toys&sub=Action Figures">🦸 Action Figures</a>
+            <a href="products.html?category=Toys&sub=Puzzles">🧩 Puzzles</a>
+        </div>
+    </div>
+    <div class="category-item">
+        <a class="category" href="products.html?category=Grocery">
+            <div class="icon">🛒</div>
+            <p>Grocery</p>
+        </a>
+        <div class="sub-menu">
+            <a href="products.html?category=Grocery&sub=Fruits">🍎 Fruits</a>
+            <a href="products.html?category=Grocery&sub=Vegetables">🥦 Vegetables</a>
+            <a href="products.html?category=Grocery&sub=Snacks">🍿 Snacks</a>
+            <a href="products.html?category=Grocery&sub=Beverages">🥤 Beverages</a>
+        </div>
+    </div>
+</div>
+
+    <div class="banner" id="banner">
+    <h2 id="bannerTitle">🛍️ Welcome to ShopSy!</h2>
+    <p id="bannerText">India's Best Online Shopping Destination</p>
+    <button onclick="window.location.href='products.html'">Shop Now →</button>
+</div>
+
+    <div id="categorySections"></div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>ABOUT</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-col">
+                <h3>HELP</h3>
+                <a href="#">Payments</a>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+            </div>
+            <div class="footer-col">
+                <h3>POLICY</h3>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Security</a>
+            </div>
+            <div class="footer-col">
+                <h3>SOCIAL</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ShopSy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+        // Banner slider
+const banners = [
+    { 
+        title: '🛍️ Welcome to ShopSy!', 
+        text: 'India\'s Best Online Shopping Destination', 
+        color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' 
+    },
+    { 
+        title: '📱 Latest Electronics!', 
+        text: 'Best deals on phones, laptops and more!', 
+        color: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' 
+    },
+    { 
+        title: '👗 Fashion Sale!', 
+        text: 'Up to 70% off on top brands!', 
+        color: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' 
+    },
+    { 
+        title: '🎉 Special Offers!', 
+        text: 'Limited time deals just for you!', 
+        color: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' 
+    },
+    { 
+        title: '🏆 Top Brands!', 
+        text: 'Shop from 1000+ premium brands!', 
+        color: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' 
+    },
+    { 
+        title: '🚀 Flash Sale!', 
+        text: 'Hurry up! Limited stock available!', 
+        color: 'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)' 
+    }
+];
+let bannerIndex = 0;
+setInterval(() => {
+    bannerIndex = (bannerIndex + 1) % banners.length;
+    const banner = document.getElementById('banner');
+    banner.style.background = banners[bannerIndex].color;
+    banner.style.transition = 'background 1.5s ease';
+    document.getElementById('bannerTitle').textContent = banners[bannerIndex].title;
+    document.getElementById('bannerText').textContent = banners[bannerIndex].text;
+}, 3000);
+
+        function loadProducts() {
+            fetch('http://localhost:8080/api/products')
+                .then(res => res.json())
+                .then(products => {
+                    const categories = [
+                        { name: 'Electronics', icon: '📱' },
+                        { name: 'Fashion', icon: '👗' },
+                        { name: 'Books', icon: '📚' },
+                        { name: 'Kitchen', icon: '🍳' },
+                        { name: 'Sports', icon: '🏋️' },
+                        { name: 'Beauty', icon: '💄' },
+                        { name: 'Toys', icon: '🧸' },
+                        { name: 'Grocery', icon: '🛒' }
+                    ];
+
+                    const container = document.getElementById('categorySections');
+                    container.innerHTML = '';
+
+                    categories.forEach(cat => {
+                        const catProducts = products.filter(p => p.category === cat.name);
+                        if(catProducts.length === 0) return;
+
+                        let productsHTML = '';
+                        catProducts.forEach(product => {
+                            const discount = Math.floor(Math.random() * 30) + 10;
+                            const originalPrice = Math.floor(product.price * (100/(100-discount)));
+                            productsHTML += `
+    <div class="product-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                                    <img src="${product.image || 'https://via.placeholder.com/150'}"
+                                         style="width:150px;height:150px;object-fit:contain;margin-bottom:10px">
+                                    <h3>${product.name}</h3>
+                                    <div class="price">₹${product.price}</div>
+                                    <div class="original-price">₹${originalPrice}</div>
+                                    <div class="discount">${discount}% off</div>
+                                    <button onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image}')">Add to Cart</button>
+                                </div>
+                            `;
+                        });
+
+                        container.innerHTML += `
+                            <div class="section">
+                                <div class="section-header">
+                                    <h2>${cat.icon} ${cat.name}</h2>
+                                    <a href="products.html?category=${cat.name}">View All →</a>
+                                </div>
+                                <div class="product-grid">
+                                    ${productsHTML}
+                                </div>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        function searchProducts() {
+            const name = document.getElementById('searchInput').value;
+            window.location.href = `products.html?search=${name}`;
+        }
+
+        function addToCart(id, name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    cart.push({ id, name, price, image });
+        }
+
+        
+        updateCartCount();
+        loadProducts();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSy - Order Tracking</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f1f3f6; }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .navbar h1 { color: white; font-size: 22px; font-style: italic; cursor: pointer; }
+        .nav-links { margin-left: auto; display: flex; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 30px auto; padding: 0 15px; }
+
+        .tracking-header {
+            background: white;
+            border-radius: 5px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tracking-header h2 { font-size: 22px; color: #333; }
+        .order-id { color: #667eea; font-size: 16px; }
+        .order-date { color: #878787; font-size: 14px; }
+
+        .tracking-steps {
+            background: white;
+            border-radius: 5px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .tracking-steps h3 { font-size: 18px; margin-bottom: 30px; color: #333; }
+
+        .steps {
+            position: relative;
+            padding-left: 40px;
+        }
+        .steps::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ddd;
+        }
+
+        .step {
+            position: relative;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        .step::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ddd;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #ddd;
+        }
+        .step.completed::before {
+            background: #667eea;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+        .step.active::before {
+            background: #ff9f00;
+            box-shadow: 0 0 0 2px #ff9f00;
+            animation: pulse 1s infinite;
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .step.completed .step-title { color: #667eea; }
+        .step.active .step-title { color: #ff9f00; }
+        .step-date { font-size: 13px; color: #878787; }
+        .step-desc { font-size: 14px; color: #666; margin-top: 5px; }
+
+        .order-details {
+            background: white;
+            border-radius: 5px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .order-details h3 { font-size: 18px; margin-bottom: 15px; color: #333; }
+        .order-product {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #f0f0f0;
+            border-radius: 5px;
+        }
+        .order-product img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        .order-product-info h4 { font-size: 15px; color: #333; }
+        .order-product-info p { font-size: 14px; color: #878787; }
+        .order-product-price {
+            margin-left: auto;
+            font-size: 18px;
+            font-weight: bold;
+            color: #388e3c;
+        }
+
+        .delivery-info {
+            background: white;
+            border-radius: 5px;
+            padding: 25px;
+        }
+        .delivery-info h3 { font-size: 18px; margin-bottom: 15px; color: #333; }
+        .delivery-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .delivery-row span:first-child { color: #878787; }
+        .delivery-row span:last-child { font-weight: bold; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            background: #172337;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1 onclick="window.location.href='index.html'">ShopSy</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="tracking-header">
+            <div>
+                <h2>📦 Track Your Order</h2>
+                <div class="order-id">Order #12346</div>
+                <div class="order-date">Placed on 11 May 2026</div>
+            </div>
+            <div style="text-align:right">
+                <div style="font-size:24px;font-weight:bold;color:#ff9f00">Shipped</div>
+                <div style="color:#878787;font-size:14px">Expected: 14 May 2026</div>
+            </div>
+        </div>
+
+        <!-- Tracking Steps -->
+        <div class="tracking-steps">
+            <h3>🚚 Delivery Status</h3>
+            <div class="steps">
+                <div class="step completed">
+                    <div class="step-title">✅ Order Placed</div>
+                    <div class="step-date">11 May 2026, 10:30 AM</div>
+                    <div class="step-desc">Your order has been placed successfully!</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-title">✅ Order Confirmed</div>
+                    <div class="step-date">11 May 2026, 11:00 AM</div>
+                    <div class="step-desc">Seller has confirmed your order</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-title">✅ Order Packed</div>
+                    <div class="step-date">11 May 2026, 2:00 PM</div>
+                    <div class="step-desc">Your order has been packed</div>
+                </div>
+                <div class="step active">
+                    <div class="step-title">🚚 Out for Delivery</div>
+                    <div class="step-date">12 May 2026, 9:00 AM</div>
+                    <div class="step-desc">Your order is out for delivery!</div>
+                </div>
+                <div class="step">
+                    <div class="step-title">📦 Delivered</div>
+                    <div class="step-date">Expected: 14 May 2026</div>
+                    <div class="step-desc">Package will be delivered to your address</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Details -->
+        <div class="order-details">
+            <h3>🛍️ Order Details</h3>
+            <div class="order-product">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Product">
+                <div class="order-product-info">
+                    <h4>Nike Shoes</h4>
+                    <p>Size: 42 | Color: Black</p>
+                    <p>Qty: 1</p>
+                </div>
+                <div class="order-product-price">₹3,999</div>
+            </div>
+        </div>
+
+        <!-- Delivery Info -->
+        <div class="delivery-info">
+            <h3>📍 Delivery Information</h3>
+            <div class="delivery-row">
+                <span>Delivery Address</span>
+                <span>123, Main Street, Delhi - 110001</span>
+            </div>
+            <div class="delivery-row">
+                <span>Delivery Partner</span>
+                <span>ShopSy Express</span>
+            </div>
+            <div class="delivery-row">
+                <span>Tracking ID</span>
+                <span>SHPSY123456789</span>
+            </div>
+            <div class="delivery-row">
+                <span>Payment Method</span>
+                <span>Online Payment ✅</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 ShopSy. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
